@@ -1,0 +1,1 @@
+import express from 'express';import auth from '../middleware/auth.js';import {addToCart,getCart,removeFromCart} from '../controllers/cartController.js';const r=express.Router();r.post('/add',auth,addToCart);r.post('/remove',auth,removeFromCart);r.post('/get',auth,getCart);export default r;

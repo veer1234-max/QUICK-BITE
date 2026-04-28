@@ -1,0 +1,4 @@
+import userModel from '../models/userModel.js';
+export const addToCart=async(req,res)=>{try{const u=await userModel.findById(req.userId);const c=u.cartData||{};c[req.body.itemId]=(c[req.body.itemId]||0)+1;await userModel.findByIdAndUpdate(req.userId,{cartData:c});res.json({success:true,cartData:c})}catch(e){res.status(500).json({success:false,message:e.message})}};
+export const removeFromCart=async(req,res)=>{try{const u=await userModel.findById(req.userId);const c=u.cartData||{};if(c[req.body.itemId])c[req.body.itemId]-=1;if(c[req.body.itemId]<=0)delete c[req.body.itemId];await userModel.findByIdAndUpdate(req.userId,{cartData:c});res.json({success:true,cartData:c})}catch(e){res.status(500).json({success:false,message:e.message})}};
+export const getCart=async(req,res)=>{try{const u=await userModel.findById(req.userId);res.json({success:true,cartData:u.cartData||{}})}catch(e){res.status(500).json({success:false,message:e.message})}};

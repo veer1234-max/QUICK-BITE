@@ -1,0 +1,1 @@
+import express from 'express';import auth from '../middleware/auth.js';import {listOrders,placeOrder,updateStatus,userOrders,verifyOrder} from '../controllers/orderController.js';const r=express.Router();r.post('/place',auth,placeOrder);r.post('/verify',verifyOrder);r.post('/userorders',auth,userOrders);r.get('/list',listOrders);r.post('/status',updateStatus);export default r;
